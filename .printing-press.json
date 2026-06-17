@@ -6,11 +6,11 @@
   "display_name": "dbt Cloud",
   "cli_name": "dbt-cloud-pp-cli",
   "creator": {
-    "handle": "nimrod-codota",
+    "handle": "nimast",
     "name": "Nimrod A"
   },
-  "owner": "nimrod-codota",
-  "printer": "nimrod-codota",
+  "owner": "nimast",
+  "printer": "nimast",
   "printer_name": "Nimrod A",
   "spec_path": "dbt-cloud-pp-spec.yaml",
   "spec_format": "openapi3",

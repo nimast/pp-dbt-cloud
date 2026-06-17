@@ -42,9 +42,9 @@ checksum:
 brews:
   - name: dbt-cloud-pp-cli
     repository:
-      owner: nimrod-codota
+      owner: nimast
       name: homebrew-tap
-    homepage: "https://github.com/nimrod-codota/dbt-cloud-pp-cli"
+    homepage: "https://github.com/nimast/dbt-cloud-pp-cli"
     description: "Operate dbt Cloud jobs and runs from one static Go binary — trigger, watch to completion with honest exit codes"
     install: |
       bin.install "dbt-cloud-pp-cli"
