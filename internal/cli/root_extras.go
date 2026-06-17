@@ -1,4 +1,4 @@
-// Copyright 2026 Nimrod A and contributors. Licensed under Apache-2.0. See LICENSE.
+// Copyright 2026 Nimrod Astarhan and contributors. Licensed under Apache-2.0. See LICENSE.
 // Hand-written extras for the root command — injected after the generated tree is built.
 // Safe to keep across reprints; do NOT add generated-output code here.
 

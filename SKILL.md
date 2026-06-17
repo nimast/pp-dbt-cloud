@@ -1,7 +1,7 @@
 ---
 name: pp-dbt-cloud
 description: "Operate dbt Cloud jobs and runs from one static Go binary — trigger, watch to completion with honest exit codes Trigger phrases: `trigger a dbt job`, `watch a dbt run`, `did my dbt run pass`, `list dbt cloud runs`, `use dbt-cloud`, `run dbt-cloud`."
-author: "Nimrod A"
+author: "Nimrod Astarhan"
 license: "Apache-2.0"
 argument-hint: "<command> [args] | install cli|mcp"
 allowed-tools: "Read Bash"

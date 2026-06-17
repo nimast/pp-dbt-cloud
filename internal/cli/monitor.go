@@ -1,4 +1,4 @@
-// Copyright 2026 Nimrod A and contributors. Licensed under Apache-2.0. See LICENSE.
+// Copyright 2026 Nimrod Astarhan and contributors. Licensed under Apache-2.0. See LICENSE.
 // Hand-written novel command — monitor a dbt Cloud run to completion.
 
 package cli

@@ -1,4 +1,4 @@
-// Copyright 2026 Nimrod A and contributors. Licensed under Apache-2.0. See LICENSE.
+// Copyright 2026 Nimrod Astarhan and contributors. Licensed under Apache-2.0. See LICENSE.
 // Hand-written sync extras — wires DBT_CLOUD_ACCOUNT_ID into sync resource paths.
 // Safe to keep across reprints.
 
