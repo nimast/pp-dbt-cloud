@@ -79,6 +79,11 @@ native streaming instead of polling.`,
 
 			// Initial fetch
 			if err := fetchAndEmit(cmd.Context(), c, path, enc); err != nil {
+				// In one-shot mode a failed fetch is a hard error (non-zero
+				// exit); in follow mode it is transient — warn and keep polling.
+				if !follow {
+					return fmt.Errorf("initial fetch failed: %w", err)
+				}
 				fmt.Fprintf(os.Stderr, "warning: initial fetch failed: %v\n", err)
 			}
 			if !follow {
