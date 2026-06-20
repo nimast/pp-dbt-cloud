@@ -18,7 +18,7 @@ func newDbtCloudAdminJobsArtifactsRetrieveJobCmd(flags *rootFlags) *cobra.Comman
 		Use:         "retrieve-job [account_id] <job_id> <remainder>",
 		Aliases:     []string{"get"},
 		Short:       "Given a job id and *a set of Run filters* return the latest matching artifact for that job.",
-		Example:     "  dbt-cloud-pp-cli job artifacts retrieve-job 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000 example-value",
+		Example:     "  dbt-cloud-pp-cli cloud-jobs artifacts retrieve-job 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000 example-value",
 		Annotations: map[string]string{"pp:endpoint": "artifacts.retrieve-job", "pp:method": "GET", "pp:path": "/api/v2/accounts/{account_id}/jobs/{job_id}/artifacts/{remainder}", "mcp:read-only": "true"},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 0 {

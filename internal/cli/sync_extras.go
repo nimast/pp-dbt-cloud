@@ -39,7 +39,7 @@ var syncExtraParams = map[string]map[string]string{}
 func registerSyncPaths(accountID string) {
 	syncExtraPaths["runs"] = "/api/v2/accounts/" + accountID + "/runs/"
 	syncExtraPaths["jobs"] = "/api/v2/accounts/" + accountID + "/jobs/"
-	syncExtraPaths["dbt-cloud-admin-jobs"] = "/api/v2/accounts/" + accountID + "/jobs/"
+	syncExtraPaths["cloud-jobs"] = "/api/v2/accounts/" + accountID + "/jobs/"
 
 	// Force newest-first ordering for runs. The dbt Cloud Admin API v2
 	// /runs/ endpoint defaults to created_at ASCENDING, so the first pages

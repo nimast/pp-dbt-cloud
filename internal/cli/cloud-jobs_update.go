@@ -14,7 +14,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func newDbtCloudAdminJobsCreateCmd(flags *rootFlags) *cobra.Command {
+func newDbtCloudAdminJobsUpdateCmd(flags *rootFlags) *cobra.Command {
 	var bodyAccountId2 string
 	var bodyCompareChangesFlags string
 	var bodyCostOptimizationFeatures string
@@ -54,10 +54,10 @@ func newDbtCloudAdminJobsCreateCmd(flags *rootFlags) *cobra.Command {
 	var stdinBody bool
 
 	cmd := &cobra.Command{
-		Use:         "create [account_id]",
-		Short:       "Create a new job.",
-		Example:     "  dbt-cloud-pp-cli job create 550e8400-e29b-41d4-a716-446655440000 --name example-resource",
-		Annotations: map[string]string{"pp:endpoint": "job.create", "pp:method": "POST", "pp:path": "/api/v2/accounts/{account_id}/jobs/"},
+		Use:         "update [account_id] <id>",
+		Short:       "Update a job.",
+		Example:     "  dbt-cloud-pp-cli cloud-jobs update 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000 --name example-resource",
+		Annotations: map[string]string{"pp:endpoint": "job.update", "pp:method": "POST", "pp:path": "/api/v2/accounts/{account_id}/jobs/{id}/"},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// Bare invocation of a command with required input prints help
 			// instead of pflag's terse "required flag not set" error. Optional-
@@ -129,8 +129,12 @@ func newDbtCloudAdminJobsCreateCmd(flags *rootFlags) *cobra.Command {
 				return err
 			}
 
-			path := "/api/v2/accounts/{account_id}/jobs/"
+			path := "/api/v2/accounts/{account_id}/jobs/{id}/"
 			path = replacePathParam(path, "account_id", args[0])
+			if len(args) < 2 {
+				return usageErr(fmt.Errorf("id is required\nUsage: %s <%s>", cmd.CommandPath(), "id"))
+			}
+			path = replacePathParam(path, "id", args[1])
 			params := map[string]string{}
 			var body map[string]any
 			if stdinBody {

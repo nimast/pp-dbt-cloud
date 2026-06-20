@@ -6,56 +6,38 @@ package cli
 import (
 	"encoding/json"
 	"fmt"
-	"io"
 	"os"
 
 	"github.com/spf13/cobra"
 )
 
-func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command {
-	var stdinBody bool
+func newDbtCloudAdminJobsDestroyCmd(flags *rootFlags) *cobra.Command {
 
 	cmd := &cobra.Command{
-		Use:         "retry-failed-job [account_id] <job_id>",
-		Aliases:     []string{"create"},
-		Short:       "Use this endpoint to retry a failed run for a job from the point of failure, if the run failed.",
-		Example:     "  dbt-cloud-pp-cli job rerun retry-failed-job 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000",
-		Annotations: map[string]string{"pp:endpoint": "rerun.retry-failed-job", "pp:method": "POST", "pp:path": "/api/v2/accounts/{account_id}/jobs/{job_id}/rerun/"},
+		Use:         "destroy [account_id] <id>",
+		Aliases:     []string{"delete"},
+		Short:       "Delete a job",
+		Example:     "  dbt-cloud-pp-cli cloud-jobs destroy 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000",
+		Annotations: map[string]string{"pp:endpoint": "job.destroy", "pp:method": "DELETE", "pp:path": "/api/v2/accounts/{account_id}/jobs/{id}/"},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 0 {
 				return cmd.Help()
-			}
-			if !stdinBody {
 			}
 			c, err := flags.newClient()
 			if err != nil {
 				return err
 			}
 
-			path := "/api/v2/accounts/{account_id}/jobs/{job_id}/rerun/"
+			path := "/api/v2/accounts/{account_id}/jobs/{id}/"
 			path = replacePathParam(path, "account_id", args[0])
 			if len(args) < 2 {
-				return usageErr(fmt.Errorf("job_id is required\nUsage: %s <%s>", cmd.CommandPath(), "job_id"))
+				return usageErr(fmt.Errorf("id is required\nUsage: %s <%s>", cmd.CommandPath(), "id"))
 			}
-			path = replacePathParam(path, "job_id", args[1])
+			path = replacePathParam(path, "id", args[1])
 			params := map[string]string{}
-			var body map[string]any
-			if stdinBody {
-				stdinData, err := io.ReadAll(os.Stdin)
-				if err != nil {
-					return fmt.Errorf("reading stdin: %w", err)
-				}
-				var jsonBody map[string]any
-				if err := json.Unmarshal(stdinData, &jsonBody); err != nil {
-					return fmt.Errorf("parsing stdin JSON: %w", err)
-				}
-				body = jsonBody
-			} else {
-				body = map[string]any{}
-			}
-			data, statusCode, err := c.PostWithParams(cmd.Context(), path, params, body)
+			data, statusCode, err := c.DeleteWithParams(cmd.Context(), path, params)
 			if err != nil {
-				return classifyAPIError(err, flags)
+				return classifyDeleteError(err, flags)
 			}
 			// Inspect the mutate response body for a partial-failure-shaped
 			// field (e.g. Google Ads `partialFailureError`). Several Google
@@ -69,14 +51,11 @@ func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command
 			if !flags.dryRun && statusCode >= 200 && statusCode < 300 {
 				partialFailure = detectPartialFailure(data)
 				if partialFailure != nil {
-					fmt.Fprintf(os.Stderr, "warning: partial failure detected in %s response: %s\n", "rerun", partialFailure.Message)
+					fmt.Fprintf(os.Stderr, "warning: partial failure detected in %s response: %s\n", "job", partialFailure.Message)
 					if len(partialFailure.ResourceNames) > 0 {
 						fmt.Fprintf(os.Stderr, "         succeeded: %d operation(s)\n", len(partialFailure.ResourceNames))
 					}
 				}
-			}
-			if !flags.dryRun && statusCode >= 200 && statusCode < 300 && (partialFailure == nil || flags.allowPartialFailure) {
-				writeMutationResponseToStore(cmd.Context(), "rerun", data, "")
 			}
 			if wantsHumanTable(cmd.OutOrStdout(), flags) {
 				// Check if response contains an array (directly or wrapped in "data")
@@ -86,7 +65,7 @@ func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command
 						fmt.Fprintf(os.Stderr, "warning: table rendering failed, falling back to JSON: %v\n", err)
 					} else {
 						if partialFailure != nil && !flags.allowPartialFailure {
-							return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "rerun", partialFailure.Message))
+							return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "job", partialFailure.Message))
 						}
 						return nil
 					}
@@ -99,7 +78,7 @@ func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command
 							fmt.Fprintf(os.Stderr, "warning: table rendering failed, falling back to JSON: %v\n", err)
 						} else {
 							if partialFailure != nil && !flags.allowPartialFailure {
-								return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "rerun", partialFailure.Message))
+								return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "job", partialFailure.Message))
 							}
 							return nil
 						}
@@ -109,13 +88,13 @@ func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command
 			if flags.asJSON || (!isTerminal(cmd.OutOrStdout()) && !flags.csv && !flags.quiet && !flags.plain) {
 				if flags.quiet {
 					if partialFailure != nil && !flags.allowPartialFailure {
-						return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "rerun", partialFailure.Message))
+						return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "job", partialFailure.Message))
 					}
 					return nil
 				}
 				envelope := map[string]any{
-					"action":   "post",
-					"resource": "rerun",
+					"action":   "delete",
+					"resource": "job",
 					"path":     path,
 					"status":   statusCode,
 					"success":  statusCode >= 200 && statusCode < 300 && (partialFailure == nil || flags.allowPartialFailure),
@@ -169,7 +148,7 @@ func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command
 					return perr
 				}
 				if partialFailure != nil && !flags.allowPartialFailure {
-					return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "rerun", partialFailure.Message))
+					return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "job", partialFailure.Message))
 				}
 				return nil
 			}
@@ -184,12 +163,11 @@ func newDbtCloudAdminJobsRerunRetryFailedJobCmd(flags *rootFlags) *cobra.Command
 				return perr
 			}
 			if partialFailure != nil && !flags.allowPartialFailure {
-				return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "rerun", partialFailure.Message))
+				return partialFailureErr(fmt.Errorf("partial failure in %s response: %s", "job", partialFailure.Message))
 			}
 			return nil
 		},
 	}
-	cmd.Flags().BoolVar(&stdinBody, "stdin", false, "Read request body as JSON from stdin")
 
 	return cmd
 }

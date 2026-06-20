@@ -212,15 +212,15 @@ Run `dbt-cloud-pp-cli --help` for the full command reference and flag list.
 
 ## Commands
 
-### dbt-cloud-admin-jobs
+### cloud-jobs
 
-Manage dbt cloud admin jobs
+Manage dbt Cloud jobs
 
-- **`dbt-cloud-pp-cli dbt-cloud-admin-jobs create`** - Create a new job.
-- **`dbt-cloud-pp-cli dbt-cloud-admin-jobs destroy`** - Delete a job
-- **`dbt-cloud-pp-cli dbt-cloud-admin-jobs list`** - List jobs for the given account
-- **`dbt-cloud-pp-cli dbt-cloud-admin-jobs retrieve`** - Retrieve the details of a job.
-- **`dbt-cloud-pp-cli dbt-cloud-admin-jobs update`** - Update a job.
+- **`dbt-cloud-pp-cli cloud-jobs create`** - Create a new job.
+- **`dbt-cloud-pp-cli cloud-jobs destroy`** - Delete a job
+- **`dbt-cloud-pp-cli cloud-jobs list`** - List jobs for the given account
+- **`dbt-cloud-pp-cli cloud-jobs retrieve`** - Retrieve the details of a job.
+- **`dbt-cloud-pp-cli cloud-jobs update`** - Update a job.
 
 ### runs
 
@@ -240,19 +240,19 @@ Manage steps
 
 ```bash
 # Human-readable table (default in terminal, JSON when piped)
-dbt-cloud-pp-cli dbt-cloud-admin-jobs list mock-value
+dbt-cloud-pp-cli cloud-jobs list mock-value
 
 # JSON for scripting and agents
-dbt-cloud-pp-cli dbt-cloud-admin-jobs list mock-value --json
+dbt-cloud-pp-cli cloud-jobs list mock-value --json
 
 # Filter to specific fields
-dbt-cloud-pp-cli dbt-cloud-admin-jobs list mock-value --json --select id,name,status
+dbt-cloud-pp-cli cloud-jobs list mock-value --json --select id,name,status
 
 # Dry run — show the request without sending
-dbt-cloud-pp-cli dbt-cloud-admin-jobs list mock-value --dry-run
+dbt-cloud-pp-cli cloud-jobs list mock-value --dry-run
 
 # Agent mode — JSON + compact + no prompts in one flag
-dbt-cloud-pp-cli dbt-cloud-admin-jobs list mock-value --agent
+dbt-cloud-pp-cli cloud-jobs list mock-value --agent
 ```
 
 ## Agent Usage

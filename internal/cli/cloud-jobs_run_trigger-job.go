@@ -34,7 +34,7 @@ func newDbtCloudAdminJobsRunTriggerJobCmd(flags *rootFlags) *cobra.Command {
 		Use:         "trigger-job [account_id] <job_id>",
 		Aliases:     []string{"create"},
 		Short:       "Use this endpoint to kick off a run for a job.",
-		Example:     "  dbt-cloud-pp-cli job run trigger-job 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000 --cause example-value",
+		Example:     "  dbt-cloud-pp-cli cloud-jobs run trigger-job 550e8400-e29b-41d4-a716-446655440000 550e8400-e29b-41d4-a716-446655440000 --cause example-value",
 		Annotations: map[string]string{"pp:endpoint": "run.trigger-job", "pp:method": "POST", "pp:path": "/api/v2/accounts/{account_id}/jobs/{job_id}/run/"},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			// Bare invocation of a command with required input prints help

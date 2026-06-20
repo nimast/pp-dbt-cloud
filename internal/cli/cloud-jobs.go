@@ -9,9 +9,8 @@ import (
 
 func newDbtCloudAdminJobsCmd(flags *rootFlags) *cobra.Command {
 	cmd := &cobra.Command{
-		Use:         "job",
-		Short:       "Manage dbt cloud admin jobs",
-		Hidden:      true,
+		Use:         "cloud-jobs",
+		Short:       "Manage dbt Cloud jobs",
 		Annotations: map[string]string{"mcp:read-only": "true"},
 		RunE:        parentNoSubcommandRunE(flags),
 	}

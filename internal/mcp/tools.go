@@ -970,7 +970,7 @@ func handleContext(_ context.Context, _ mcplib.CallToolRequest) (*mcplib.CallToo
 		"resources": []map[string]any{
 			{
 				"name":        "job",
-				"description": "Manage dbt cloud admin jobs",
+				"description": "Manage dbt Cloud jobs",
 				"endpoints":   []string{"create", "destroy", "list", "retrieve", "update"},
 				"searchable":  true,
 			},

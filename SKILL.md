@@ -94,13 +94,13 @@ These capabilities aren't available in any other tool for this API.
 
 ## Command Reference
 
-**dbt-cloud-admin-jobs** — Manage dbt cloud admin jobs
+**cloud-jobs** — Manage dbt Cloud jobs
 
-- `dbt-cloud-pp-cli dbt-cloud-admin-jobs create` — Create a new job.
-- `dbt-cloud-pp-cli dbt-cloud-admin-jobs destroy` — Delete a job
-- `dbt-cloud-pp-cli dbt-cloud-admin-jobs list` — List jobs for the given account
-- `dbt-cloud-pp-cli dbt-cloud-admin-jobs retrieve` — Retrieve the details of a job.
-- `dbt-cloud-pp-cli dbt-cloud-admin-jobs update` — Update a job.
+- `dbt-cloud-pp-cli cloud-jobs create` — Create a new job.
+- `dbt-cloud-pp-cli cloud-jobs destroy` — Delete a job
+- `dbt-cloud-pp-cli cloud-jobs list` — List jobs for the given account
+- `dbt-cloud-pp-cli cloud-jobs retrieve` — Retrieve the details of a job.
+- `dbt-cloud-pp-cli cloud-jobs update` — Update a job.
 
 **runs** — Manage runs
 
@@ -162,7 +162,7 @@ Add `--agent` to any command. Expands to: `--json --compact --no-input --no-colo
 - **Filterable** — `--select` keeps a subset of fields. Dotted paths descend into nested structures; arrays traverse element-wise. Critical for keeping context small on verbose APIs:
 
   ```bash
-  dbt-cloud-pp-cli dbt-cloud-admin-jobs list mock-value --agent --select id,name,status
+  dbt-cloud-pp-cli cloud-jobs list mock-value --agent --select id,name,status
   ```
 - **Previewable** — `--dry-run` shows the request without sending
 - **Offline-friendly** — sync/search commands can use the local SQLite store when available
@@ -214,7 +214,7 @@ A profile is a saved set of flag values, reused across invocations. Use it when 
 
 ```
 dbt-cloud-pp-cli profile save briefing --json
-dbt-cloud-pp-cli --profile briefing dbt-cloud-admin-jobs list mock-value
+dbt-cloud-pp-cli --profile briefing cloud-jobs list mock-value
 dbt-cloud-pp-cli profile list --json
 dbt-cloud-pp-cli profile show briefing
 dbt-cloud-pp-cli profile delete briefing --yes

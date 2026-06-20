@@ -10,7 +10,7 @@ import (
 func newDbtCloudAdminJobsArtifactsCmd(flags *rootFlags) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:         "artifacts",
-		Short:       "Get artifacts for dbt cloud admin jobs",
+		Short:       "Get artifacts for dbt Cloud jobs",
 		Annotations: map[string]string{"mcp:read-only": "true"},
 		RunE:        parentNoSubcommandRunE(flags),
 	}

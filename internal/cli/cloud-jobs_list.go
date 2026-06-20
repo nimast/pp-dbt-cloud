@@ -32,7 +32,7 @@ func newDbtCloudAdminJobsListCmd(flags *rootFlags) *cobra.Command {
 		Use:         "list [account_id]",
 		Aliases:     []string{"get"},
 		Short:       "List jobs for the given account",
-		Example:     "  dbt-cloud-pp-cli job list 550e8400-e29b-41d4-a716-446655440000",
+		Example:     "  dbt-cloud-pp-cli cloud-jobs list 550e8400-e29b-41d4-a716-446655440000",
 		Annotations: map[string]string{"pp:endpoint": "job.list", "pp:method": "GET", "pp:path": "/api/v2/accounts/{account_id}/jobs/", "mcp:read-only": "true"},
 		RunE: func(cmd *cobra.Command, args []string) error {
 			if len(args) == 0 {
